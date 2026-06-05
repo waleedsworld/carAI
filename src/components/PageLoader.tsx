@@ -14,8 +14,8 @@ const PageLoader: React.FC<PageLoaderProps> = ({ onLoaded }) => {
   
   // Critical images to preload
   const criticalImages = [
-    "/output.png", // Hero background
-    "/hero-image.png", // Instant Offer background
+    "/output.jpg", // Hero background
+    "/hero-image.jpg", // Instant Offer background
     "/uploads/81f60840-ae50-493d-83c5-1fd76ee68afa.png", // Car images
     "/uploads/017bcd51-4a8d-41cf-b0c7-c4ac29688026.png",
     "/uploads/dbfca8c9-20cf-495f-a562-6daf731aa402.png",
