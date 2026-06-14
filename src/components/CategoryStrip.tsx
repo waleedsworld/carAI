@@ -115,20 +115,22 @@ const CategoryStrip = () => {
         
         {/* Navigation Arrows */}
         {canScrollLeft && (
-          <Button 
-            variant="secondary" 
-            size="icon" 
-            className="absolute left-0 top-1/2 -translate-y-1/2 z-10 rounded-full bg-white shadow-md border border-gray-200 hover:bg-gray-100"
+          <Button
+            variant="secondary"
+            size="icon"
+            aria-label="Scroll categories left"
+            className="absolute left-0 top-1/2 -translate-y-1/2 z-10 rounded-full bg-background shadow-md border border-border hover:bg-accent"
             onClick={scrollLeft}
           >
             <ChevronLeft className="h-6 w-6" />
           </Button>
         )}
         {canScrollRight && (
-          <Button 
-            variant="secondary" 
-            size="icon" 
-            className="absolute right-0 top-1/2 -translate-y-1/2 z-10 rounded-full bg-white shadow-md border border-gray-200 hover:bg-gray-100"
+          <Button
+            variant="secondary"
+            size="icon"
+            aria-label="Scroll categories right"
+            className="absolute right-0 top-1/2 -translate-y-1/2 z-10 rounded-full bg-background shadow-md border border-border hover:bg-accent"
             onClick={scrollRight}
           >
             <ChevronRight className="h-6 w-6" />

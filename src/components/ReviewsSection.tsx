@@ -56,10 +56,10 @@ const ReviewsSection = () => {
           <h2 className="text-2xl font-semibold">Expert car reviews</h2>
         </div>
         <div className="flex gap-2">
-          <Button variant="outline" size="icon" className="rounded-full border-gray-300">
+          <Button variant="outline" size="icon" className="rounded-full" aria-label="Previous reviews">
             <ChevronLeft className="w-5 h-5" />
           </Button>
-          <Button variant="outline" size="icon" className="rounded-full border-gray-300">
+          <Button variant="outline" size="icon" className="rounded-full" aria-label="Next reviews">
             <ChevronRight className="w-5 h-5" />
           </Button>
         </div>
