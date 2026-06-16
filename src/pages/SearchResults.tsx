@@ -39,7 +39,7 @@ import {
   DropdownMenuTrigger
 } from "@/components/ui/dropdown-menu";
 import { Separator } from "@/components/ui/separator";
-import { ChevronDown, Filter, Loader, Search, Star, Trophy, X } from "lucide-react";
+import { ChevronDown, Filter, Loader, Search, SearchX, Star, Trophy, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Form, FormField, FormItem, FormControl } from "@/components/ui/form";
 import { useForm } from "react-hook-form";
@@ -1128,9 +1128,12 @@ const SearchResults = () => {
                 )}
               </>
             ) : (
-              <div className="bg-white rounded-lg shadow-md p-8 text-center">
+              <div className="bg-card rounded-lg shadow-md p-8 text-center flex flex-col items-center">
+                <div className="flex h-14 w-14 items-center justify-center rounded-full bg-muted mb-4">
+                  <SearchX className="h-7 w-7 text-muted-foreground" aria-hidden="true" />
+                </div>
                 <h3 className="text-lg font-semibold mb-2">No results found</h3>
-                <p className="text-gray-600 mb-4">Try adjusting your search filters</p>
+                <p className="text-muted-foreground mb-4">Try adjusting your search filters to see more cars.</p>
                 <Button
                   variant="outline"
                   onClick={clearFilters}
