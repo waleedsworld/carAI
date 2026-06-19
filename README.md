@@ -1,15 +1,39 @@
-# Snap My Car (Car Swift Offer) 🚗💨
+<div align="center">
 
-> One click, one snap, sold — AI handles every detail.
+# carAI — Snap My Car 🚗💨
 
-**Snap My Car** is an AI-powered car marketplace where selling your car is as easy as
-taking a photo. Snap a picture, let the AI read the make, model and trim, get an instant
-valuation, and receive offers from accredited dealers — with the goal of finalizing the
-sale in as little as 24 hours. On the buy side it's a full marketplace: browse listings,
-filter by body type and category, save searches, and chat with sellers.
+### One click, one snap, sold — AI handles every detail.
 
-It's a single-page React app backed by Supabase (auth, database, storage and edge
-functions), styled with Tailwind and shadcn/ui.
+**carAI** is an AI-powered car marketplace where selling your car is as easy as taking a photo.
+Snap a picture, let the AI read the make, model and trim, get an instant valuation, and receive
+offers from accredited dealers — with the goal of finalizing the sale in as little as 24 hours.
+On the buy side it's a full marketplace: browse listings, filter by body type and category, save
+searches, and chat with sellers.
+
+<br />
+
+![React](https://img.shields.io/badge/React-18-149ECA?logo=react&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-5-646CFF?logo=vite&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind-3-06B6D4?logo=tailwindcss&logoColor=white)
+![shadcn/ui](https://img.shields.io/badge/shadcn%2Fui-Radix-000000?logo=radixui&logoColor=white)
+![Supabase](https://img.shields.io/badge/Supabase-Backend-3ECF8E?logo=supabase&logoColor=white)
+![TanStack Query](https://img.shields.io/badge/TanStack_Query-5-FF4154?logo=reactquery&logoColor=white)
+![License](https://img.shields.io/badge/license-All_rights_reserved-lightgrey)
+
+</div>
+
+---
+
+## 🎬 Demo
+
+<div align="center">
+
+![carAI demo](assets/demo.gif)
+
+*Placeholder animation — drop in a real screen recording at `assets/demo.gif` to bring it to life.*
+
+</div>
 
 ---
 
@@ -45,12 +69,15 @@ functions), styled with Tailwind and shadcn/ui.
 
 ## 🛠️ Built with
 
-- **Vite** + **React 18** + **TypeScript**
-- **Tailwind CSS** + **shadcn/ui** (Radix primitives)
-- **Supabase** — auth, Postgres, storage, edge functions
-- **TanStack Query** for server state
-- **React Router** for routing (with lazy-loaded, code-split routes)
-- **Recharts** for the admin dashboards
+| Layer | Technology |
+| --- | --- |
+| **Build** | Vite 5 + React 18 + TypeScript |
+| **UI** | Tailwind CSS + shadcn/ui (Radix primitives) + lucide-react icons |
+| **Backend** | Supabase — auth, Postgres, storage, edge functions |
+| **Data fetching** | TanStack Query for server state |
+| **Routing** | React Router with lazy-loaded, code-split routes |
+| **Forms** | react-hook-form + zod validation |
+| **Charts** | Recharts for the admin dashboards |
 
 ---
 
@@ -95,7 +122,34 @@ still boots if you're just kicking the tires.
 SQL migrations live in [`supabase/migrations/`](supabase/migrations) and the edge
 functions in [`supabase/functions/`](supabase/functions). If you're running your own
 Supabase project, apply the migrations and deploy the functions with the
-[Supabase CLI](https://supabase.com/docs/guides/cli).
+[Supabase CLI](https://supabase.com/docs/guides/cli):
+
+```sh
+supabase link --project-ref your-project-ref
+supabase db push          # apply migrations
+supabase functions deploy # deploy all edge functions
+```
+
+---
+
+## 🧭 Usage tour
+
+| Route | What you'll find |
+| --- | --- |
+| `/` | Landing page — hero, category strip, recommended cars, showroom, reviews |
+| `/snap-ai` | Snap-AI showcase — the photo-to-valuation flow |
+| `/value-my-car` | Guided valuation with a step-by-step loader |
+| `/search` | Marketplace search results with filters and save-search prompts |
+| `/car/:id` | Full listing detail with image gallery and seller chat |
+| `/add-listing` | Create a listing and upload images to Supabase storage |
+| `/dashboard` | Personal dashboard — your listings, threads and notifications |
+| `/threads` | Buyer ↔ seller messaging inbox |
+| `/account` | Account settings and profile |
+| `/admin` | Admin console — users, listings, packages, notifications and charts |
+| `/auth` | Sign in / sign up |
+
+Routes are lazy-loaded and code-split, so the initial bundle stays lean and each page
+loads only what it needs.
 
 ---
 
@@ -111,7 +165,25 @@ Supabase project, apply the migrations and deploy the functions with the
 
 ---
 
-## 🗂️ Project structure
+## 🏗️ Architecture
+
+carAI is a single-page React app that talks directly to Supabase. The browser handles
+routing and rendering; Supabase provides auth, the Postgres database, file storage and
+serverless edge functions for privileged operations (admin management, joining listings
+with user data).
+
+```mermaid
+flowchart LR
+  U[Browser] -->|React Router| SPA[React SPA]
+  SPA -->|TanStack Query| SB[(Supabase)]
+  SB --> AUTH[Auth]
+  SB --> DB[(Postgres + RLS)]
+  SB --> ST[Storage]
+  SPA -->|invoke| FN[Edge Functions]
+  FN --> DB
+```
+
+### 🗂️ Project structure
 
 ```
 src/
@@ -120,6 +192,7 @@ src/
   contexts/      # Auth + notifications providers
   integrations/  # Supabase client + generated types
   hooks/ lib/    # Shared hooks and helpers
+  utils/ types/  # Utilities and shared TypeScript types
 supabase/
   functions/     # Edge functions (admin management, listings-with-users, …)
   migrations/    # SQL schema migrations
