@@ -41,6 +41,7 @@ import {
 import { Separator } from "@/components/ui/separator";
 import { ChevronDown, Filter, Loader, Search, Star, Trophy, X } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { SaveCarButton } from "@/components/SaveCarButton";
 import { Form, FormField, FormItem, FormControl } from "@/components/ui/form";
 import { useForm } from "react-hook-form";
 
@@ -991,6 +992,12 @@ const SearchResults = () => {
                           <Link to={`/listing/${car.id}`} key={car.id}>
                             <Card className="h-full hover:shadow-lg transition-shadow overflow-hidden group bg-yellow-50 border-yellow-200">
                               <div className="relative">
+                                {/* Save-to-shortlist toggle (kept clear of the type badge). */}
+                                <SaveCarButton
+                                  listingId={car.id}
+                                  listingTitle={getCarTitle(car)}
+                                  className="absolute top-2 left-2 z-10"
+                                />
                                 {/* Show appropriate badge based on listing type */}
                                 {getListingType(car) && (
                                   <Badge 
@@ -1048,6 +1055,12 @@ const SearchResults = () => {
                       <Link to={`/listing/${car.id}`} key={car.id}>
                         <Card className="h-full hover:shadow-lg transition-shadow overflow-hidden group">
                           <div className="relative">
+                            {/* Save-to-shortlist toggle (kept clear of the type badge). */}
+                            <SaveCarButton
+                              listingId={car.id}
+                              listingTitle={getCarTitle(car)}
+                              className="absolute top-2 left-2 z-10"
+                            />
                             {/* Show appropriate badge based on listing type */}
                             {getListingType(car) && (
                               <Badge 
