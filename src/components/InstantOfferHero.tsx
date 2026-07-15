@@ -89,7 +89,7 @@ const InstantOfferHero = () => {
     <section className="relative">
       <div className="absolute inset-0">
         <img
-          src="/hero-image.png"
+          src="/hero-image.jpg"
           alt="Background"
           className="w-full h-full object-cover"
         />

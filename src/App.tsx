@@ -23,7 +23,18 @@ const AboutUs = lazy(() => import("./pages/AboutUs"));
 const ContactUs = lazy(() => import("./pages/ContactUs"));
 const Account = lazy(() => import("./pages/Account"));
 
-const queryClient = new QueryClient();
+// Sensible caching defaults: keep fetched data fresh for a minute and avoid
+// refetch storms on tab focus / remount, cutting redundant network round-trips.
+const queryClient = new QueryClient({
+  defaultOptions: {
+    queries: {
+      staleTime: 60 * 1000,
+      gcTime: 5 * 60 * 1000,
+      refetchOnWindowFocus: false,
+      retry: 1,
+    },
+  },
+});
 
 const RouteFallback = () => (
   <div className="flex min-h-screen items-center justify-center bg-background">

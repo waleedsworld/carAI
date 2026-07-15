@@ -75,7 +75,7 @@ const SnapAIShowcase = () => {
           <div className="relative rounded-xl overflow-hidden shadow-xl">
             <div className="absolute inset-0 bg-gradient-to-tr from-primary/20 to-transparent z-10"></div>
             <img 
-              src="/output.png" 
+              src="/output.jpg" 
               alt="Car SnapAI Demo" 
               className="w-full h-full object-cover" 
             />

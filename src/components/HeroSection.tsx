@@ -19,7 +19,7 @@ const HeroSection = () => {
 
   return <section className="relative bg-gradient-to-r from-gray-900 to-gray-800 text-white">
       <div className="absolute inset-0">
-        <img src="/output.png" alt="Hero background" className="w-full h-full object-cover opacity-30" />
+        <img src="/output.jpg" alt="Hero background" className="w-full h-full object-cover opacity-30" />
       </div>
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
         <div className="flex items-center justify-center mb-8">
