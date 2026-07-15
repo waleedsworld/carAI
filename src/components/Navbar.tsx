@@ -4,8 +4,9 @@ import { Button } from "./ui/button";
 import { useState, useEffect } from "react";
 import { useAuth } from "@/contexts/AuthContext";
 import { AdminNavLink } from "./AdminNavLink";
-import { Bell, LayoutDashboard, Menu } from "lucide-react";
+import { Bell, Heart, LayoutDashboard, Menu } from "lucide-react";
 import ScrollNav from "./ScrollNav";
+import { useSavedCars } from "@/hooks/use-saved-cars";
 import { useNotifications } from "@/contexts/NotificationsContext";
 import NotificationDropdown from "./NotificationDropdown";
 import { MobileSidebar } from "./MobileSidebar";
@@ -75,6 +76,7 @@ const locations = [
 
 export function Navbar() {
   const { user, signOut, loading } = useAuth();
+  const { count: savedCount } = useSavedCars();
   const [scrolled, setScrolled] = useState(false);
   const [isMobileSidebarOpen, setIsMobileSidebarOpen] = useState(false);
 
@@ -297,6 +299,20 @@ export function Navbar() {
           {/* Right Side Utility Buttons */}
           <div className="flex flex-1 items-center justify-end space-x-4">
             <nav className="flex items-center gap-2">
+              {/* Saved cars shortcut with a live counter badge (localStorage-backed). */}
+              <Link
+                to="/saved"
+                aria-label={`Saved cars${savedCount ? ` (${savedCount})` : ""}`}
+                className="relative hidden sm:flex items-center gap-1 text-sm text-gray-700 hover:text-primary"
+              >
+                <Heart className="h-5 w-5" />
+                {savedCount > 0 && (
+                  <span className="absolute -top-2 -right-2 flex h-4 min-w-4 items-center justify-center rounded-full bg-red-500 px-1 text-[10px] font-semibold text-white">
+                    {savedCount > 99 ? "99+" : savedCount}
+                  </span>
+                )}
+              </Link>
+
               {user && <NotificationDropdown />}
               
               {loading ? (

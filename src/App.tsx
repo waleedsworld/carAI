@@ -18,6 +18,7 @@ const Dashboard = lazy(() => import("./pages/Dashboard"));
 const ThreadsPage = lazy(() => import("./pages/ThreadsPage"));
 const SearchResults = lazy(() => import("./pages/SearchResults"));
 const SnapAI = lazy(() => import("./pages/SnapAI"));
+const SavedCars = lazy(() => import("./pages/SavedCars"));
 const AboutUs = lazy(() => import("./pages/AboutUs"));
 const ContactUs = lazy(() => import("./pages/ContactUs"));
 const Account = lazy(() => import("./pages/Account"));
@@ -52,6 +53,7 @@ const App = () => (
                 <Route path="/dashboard/threads/:id" element={<ThreadsPage />} />
                 <Route path="/search" element={<SearchResults />} />
                 <Route path="/snap-ai" element={<SnapAI />} />
+                <Route path="/saved" element={<SavedCars />} />
                 <Route path="/about-us" element={<AboutUs />} />
                 <Route path="/contact-us" element={<ContactUs />} />
                 <Route path="/account" element={<Account />} />

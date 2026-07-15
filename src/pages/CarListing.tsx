@@ -8,6 +8,7 @@ import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import { Button } from '@/components/ui/button';
 import CarDetails from '@/components/CarDetails';
+import { SaveCarButton } from '@/components/SaveCarButton';
 import { Chat } from '@/components/chat/Chat';
 import { MessageSquareIcon } from 'lucide-react';
 import { useAuth } from '@/contexts/AuthContext';
@@ -265,6 +266,10 @@ const CarListingPage = () => {
           {/* Image gallery */}
           <div className="rounded-lg overflow-hidden shadow-lg">
             <div className="relative aspect-w-16 aspect-h-9 bg-gray-100">
+              {/* Save-to-shortlist toggle overlaid on the main photo. */}
+              <div className="absolute top-3 right-3 z-10">
+                <SaveCarButton listingId={listing.id} listingTitle={listing.title} />
+              </div>
               {listing?.images && listing.images.length > 0 ? (
                 <img 
                   src={listing.images[activeImageIndex]} 
