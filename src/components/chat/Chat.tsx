@@ -182,7 +182,7 @@ export const Chat: React.FC<ChatProps> = ({
       <div className="flex items-center justify-between p-3 border-b bg-primary text-white">
         <h2 className="text-lg font-semibold">Conversation</h2>
         {onClose && (
-          <Button variant="ghost" size="icon" onClick={onClose} className="text-white hover:bg-primary-dark">
+          <Button variant="ghost" size="icon" onClick={onClose} aria-label="Close conversation" className="text-white hover:bg-primary-dark">
             <XIcon className="h-5 w-5" />
           </Button>
         )}
